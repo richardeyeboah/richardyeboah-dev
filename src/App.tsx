@@ -8,6 +8,7 @@ import {
   Layers,
   Mail,
   Network,
+  Sparkles,
   Terminal,
 } from 'lucide-react'
 import { PROJECTS, SKILL_PILLARS, type Project } from './data/projects'
@@ -28,13 +29,23 @@ export function App() {
       : PROJECTS.filter((p) => p.category === selectedCategory)
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-100 selection:bg-emerald-500/30 selection:text-emerald-200">
+    <div className="relative min-h-screen overflow-x-hidden bg-[#050507] text-zinc-100 selection:bg-emerald-500/30 selection:text-emerald-200">
+      {/* Ambient background glow + subtle grid */}
+      <div className="pointer-events-none fixed inset-0 bg-grid" />
+      <div className="pointer-events-none fixed -top-40 left-1/2 h-[520px] w-[820px] -translate-x-1/2 rounded-full bg-emerald-500/10 blur-[140px]" />
+      <div className="pointer-events-none fixed top-1/3 right-0 h-[400px] w-[400px] rounded-full bg-cyan-500/10 blur-[140px]" />
+
       {/* Top Nav */}
-      <header className="sticky top-0 z-50 border-b border-zinc-800/80 bg-zinc-950/80 backdrop-blur-md">
+      <header className="sticky top-0 z-50 border-b border-white/10 bg-[#050507]/75 backdrop-blur-xl">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-          <a href="#" className="flex items-center gap-2 font-mono text-sm font-semibold tracking-tight text-zinc-100">
-            <Terminal className="h-4 w-4 text-emerald-400" />
-            <span>richard.yeboah</span>
+          <a
+            href="#"
+            className="flex items-center gap-2.5 font-mono text-sm font-semibold tracking-tight text-zinc-100"
+          >
+            <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-emerald-500/30 bg-emerald-500/10 text-emerald-400">
+              <Terminal className="h-3.5 w-3.5" />
+            </span>
+            <span>richardyeboah.dev</span>
           </a>
           <nav className="flex items-center gap-6 text-sm text-zinc-400">
             <a href="#projects" className="transition hover:text-zinc-100">
@@ -47,63 +58,74 @@ export function App() {
               href="https://github.com/richardeyeboah"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full border border-zinc-800 bg-zinc-900 px-3.5 py-1.5 text-xs font-medium text-zinc-200 transition hover:border-zinc-700 hover:bg-zinc-800"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-medium text-zinc-100 transition hover:border-emerald-400/40 hover:bg-emerald-500/10"
             >
-              <GitBranch className="h-3.5 w-3.5" />
+              <GitBranch className="h-3.5 w-3.5 text-emerald-400" />
               GitHub
             </a>
           </nav>
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-6">
+      <main className="relative mx-auto max-w-6xl px-6">
         {/* Hero */}
-        <section className="py-20 md:py-28">
-          <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+        <section className="py-24 md:py-32">
+          <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-medium text-emerald-300 shadow-[0_0_20px_rgba(16,185,129,0.12)]">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+            </span>
             Open to Summer 2027 SWE, Systems, AI/Data &amp; Technical PM Roles
           </div>
 
-          <h1 className="mt-6 max-w-4xl text-4xl font-bold tracking-tight text-zinc-50 sm:text-6xl">
-            Richard Effah Yeboah
+          <h1 className="mt-7 max-w-4xl text-5xl font-extrabold tracking-tight sm:text-7xl">
+            <span className="bg-gradient-to-br from-white via-zinc-200 to-zinc-500 bg-clip-text text-transparent">
+              Richard Effah Yeboah
+            </span>
           </h1>
-          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-zinc-400 sm:text-xl">
-            Builder across <span className="text-zinc-200">Software Engineering</span>,{' '}
-            <span className="text-zinc-200">Distributed Systems</span>,{' '}
-            <span className="text-zinc-200">AI / Data / ML</span>,{' '}
-            <span className="text-zinc-200">Networking &amp; DevOps</span>, and{' '}
-            <span className="text-zinc-200">Product</span>. I ship fault-tolerant backends,
-            offline-first apps, and data-driven products end to end.
+
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-zinc-400 sm:text-xl">
+            Builder across{' '}
+            <span className="font-medium text-zinc-100">Software Engineering</span>,{' '}
+            <span className="font-medium text-zinc-100">Distributed Systems</span>,{' '}
+            <span className="font-medium text-zinc-100">AI / Data / ML</span>,{' '}
+            <span className="font-medium text-zinc-100">Networking &amp; DevOps</span>, and{' '}
+            <span className="font-medium text-zinc-100">Product</span>. I ship fault-tolerant
+            backends, offline-first apps, and data-driven products end to end.
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-4">
+          <div className="mt-9 flex flex-wrap items-center gap-4">
             <a
               href="#projects"
-              className="inline-flex items-center gap-2 rounded-lg bg-emerald-500 px-5 py-2.5 text-sm font-semibold text-zinc-950 transition hover:bg-emerald-400"
+              className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 px-6 py-3 text-sm font-semibold text-zinc-950 shadow-[0_0_30px_rgba(16,185,129,0.25)] transition hover:brightness-110"
             >
               View Shipped Work
-              <ArrowUpRight className="h-4 w-4" />
+              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
             <a
               href="https://github.com/richardeyeboah"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg border border-zinc-800 bg-zinc-900 px-5 py-2.5 text-sm font-medium text-zinc-200 transition hover:border-zinc-700 hover:bg-zinc-800"
+              className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-6 py-3 text-sm font-medium text-zinc-100 backdrop-blur-sm transition hover:border-white/25 hover:bg-white/10"
             >
-              <GitBranch className="h-4 w-4" />
+              <GitBranch className="h-4 w-4 text-emerald-400" />
               github.com/richardeyeboah
             </a>
           </div>
         </section>
 
         {/* Projects */}
-        <section id="projects" className="border-t border-zinc-800/80 py-16">
+        <section id="projects" className="border-t border-white/10 py-20">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <h2 className="text-2xl font-bold tracking-tight text-zinc-50 sm:text-3xl">
+              <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-400">
+                <Sparkles className="h-3.5 w-3.5" />
+                Selected Work
+              </div>
+              <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
                 Featured Engineering &amp; Product Work
               </h2>
-              <p className="mt-1 text-sm text-zinc-400">
+              <p className="mt-2 text-sm text-zinc-400">
                 Real systems built with atomic transactions, consensus protocols, Kubernetes, and automated test suites.
               </p>
             </div>
@@ -114,10 +136,10 @@ export function App() {
                 <button
                   key={category}
                   onClick={() => setSelectedCategory(category)}
-                  className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
+                  className={`rounded-full px-4 py-1.5 text-xs font-medium transition ${
                     selectedCategory === category
-                      ? 'bg-zinc-100 text-zinc-950'
-                      : 'border border-zinc-800 bg-zinc-900/60 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200'
+                      ? 'bg-white text-zinc-950 shadow-sm'
+                      : 'border border-white/10 bg-white/5 text-zinc-400 hover:border-white/20 hover:text-zinc-100'
                   }`}
                 >
                   {category}
@@ -134,11 +156,15 @@ export function App() {
         </section>
 
         {/* Capabilities */}
-        <section id="capabilities" className="border-t border-zinc-800/80 py-16">
-          <h2 className="text-2xl font-bold tracking-tight text-zinc-50 sm:text-3xl">
+        <section id="capabilities" className="border-t border-white/10 py-20">
+          <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-cyan-400">
+            <Layers className="h-3.5 w-3.5" />
+            Stack &amp; Depth
+          </div>
+          <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
             Technical &amp; Product Capabilities
           </h2>
-          <p className="mt-1 text-sm text-zinc-400">
+          <p className="mt-2 text-sm text-zinc-400">
             Full-spectrum execution from low-level systems and infrastructure to user-facing product design.
           </p>
 
@@ -149,19 +175,19 @@ export function App() {
               return (
                 <div
                   key={pillar.title}
-                  className="rounded-2xl border border-zinc-800/90 bg-zinc-900/40 p-6"
+                  className="group rounded-2xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-sm transition hover:border-emerald-500/30 hover:bg-white/[0.05]"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-800 bg-zinc-900 text-emerald-400">
-                      <Icon className="h-4 w-4" />
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-emerald-500/20 bg-emerald-500/10 text-emerald-400 transition group-hover:scale-105">
+                      <Icon className="h-5 w-5" />
                     </div>
-                    <h3 className="font-semibold text-zinc-100">{pillar.title}</h3>
+                    <h3 className="text-base font-semibold text-zinc-100">{pillar.title}</h3>
                   </div>
-                  <div className="mt-4 flex flex-wrap gap-2">
+                  <div className="mt-5 flex flex-wrap gap-2">
                     {pillar.items.map((item) => (
                       <span
                         key={item}
-                        className="rounded-md border border-zinc-800 bg-zinc-950/70 px-2.5 py-1 text-xs text-zinc-300"
+                        className="rounded-lg border border-white/10 bg-black/40 px-3 py-1 text-xs text-zinc-300"
                       >
                         {item}
                       </span>
@@ -174,27 +200,27 @@ export function App() {
         </section>
 
         {/* Footer / Contact */}
-        <footer className="border-t border-zinc-800/80 py-12">
-          <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
+        <footer className="border-t border-white/10 py-14">
+          <div className="flex flex-col items-start justify-between gap-6 rounded-2xl border border-white/10 bg-gradient-to-r from-white/[0.04] to-transparent p-8 sm:flex-row sm:items-center">
             <div>
-              <h3 className="text-lg font-semibold text-zinc-100">Let&apos;s build something real.</h3>
+              <h3 className="text-xl font-bold text-white">Let&apos;s build something real.</h3>
               <p className="mt-1 text-sm text-zinc-400">
                 Available for Summer 2027 internships and full-stack / systems / AI collaborations.
               </p>
             </div>
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               <a
                 href="https://github.com/richardeyeboah"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg border border-zinc-800 bg-zinc-900 px-4 py-2 text-sm font-medium text-zinc-200 transition hover:border-zinc-700 hover:bg-zinc-800"
+                className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-medium text-zinc-200 transition hover:border-white/25 hover:bg-white/10"
               >
-                <GitBranch className="h-4 w-4" />
+                <GitBranch className="h-4 w-4 text-emerald-400" />
                 GitHub
               </a>
               <a
                 href="mailto:richardeyeboah@gmail.com"
-                className="inline-flex items-center gap-2 rounded-lg bg-zinc-100 px-4 py-2 text-sm font-semibold text-zinc-950 transition hover:bg-zinc-200"
+                className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-zinc-950 transition hover:bg-zinc-200"
               >
                 <Mail className="h-4 w-4" />
                 Get in Touch
@@ -209,7 +235,7 @@ export function App() {
 
 function ProjectCard({ project }: { project: Project }) {
   return (
-    <article className="flex flex-col justify-between rounded-2xl border border-zinc-800/90 bg-zinc-900/40 p-6 transition hover:border-zinc-700">
+    <article className="group flex flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:border-emerald-500/35 hover:bg-white/[0.05] hover:shadow-[0_12px_40px_-15px_rgba(16,185,129,0.2)]">
       <div>
         <div className="flex items-center justify-between gap-2">
           <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-400">
@@ -219,7 +245,9 @@ function ProjectCard({ project }: { project: Project }) {
           <span className="font-mono text-xs text-zinc-500">{project.year}</span>
         </div>
 
-        <h3 className="mt-3 text-xl font-bold text-zinc-50">{project.title}</h3>
+        <h3 className="mt-3 text-xl font-bold text-white transition group-hover:text-emerald-300">
+          {project.title}
+        </h3>
         <p className="mt-2 text-sm leading-relaxed text-zinc-400">{project.tagline}</p>
 
         {/* Metrics */}
@@ -227,7 +255,7 @@ function ProjectCard({ project }: { project: Project }) {
           {project.metrics.map((metric) => (
             <span
               key={metric}
-              className="rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-xs text-emerald-300"
+              className="rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-xs text-emerald-300"
             >
               {metric}
             </span>
@@ -235,22 +263,22 @@ function ProjectCard({ project }: { project: Project }) {
         </div>
 
         {/* Highlights */}
-        <ul className="mt-5 space-y-2 text-sm text-zinc-300">
+        <ul className="mt-5 space-y-2.5 text-sm text-zinc-300">
           {project.highlights.map((item) => (
-            <li key={item} className="flex gap-2">
-              <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-zinc-600" />
+            <li key={item} className="flex gap-2.5">
+              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400/70" />
               <span>{item}</span>
             </li>
           ))}
         </ul>
       </div>
 
-      <div className="mt-6 border-t border-zinc-800/80 pt-4">
+      <div className="mt-6 border-t border-white/10 pt-4">
         <div className="flex flex-wrap gap-1.5">
           {project.stack.map((tech) => (
             <span
               key={tech}
-              className="rounded bg-zinc-950 px-2 py-0.5 font-mono text-[11px] text-zinc-400"
+              className="rounded-md border border-white/5 bg-black/50 px-2.5 py-0.5 font-mono text-[11px] text-zinc-400"
             >
               {tech}
             </span>
